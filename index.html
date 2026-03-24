@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Naruto — O Caminho do Ninja</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --orange: #FF6B00;
+      --orange-light: #FF9A3C;
+      --dark: #0d0d0d;
+      --dark2: #161616;
+      --dark3: #1e1e1e;
+      --red: #CC0000;
+      --gold: #FFD700;
+      --white: #f5f0e8;
+      --blue: #1a3a6b;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 30%, #3a1a00 0%, var(--dark) 65%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(255,107,0,0.04) 60px),
+        repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(255,107,0,0.04) 60px);
+      pointer-events: none;
+    }
+
+    .kunai-bg {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.06;
+      animation: drift linear infinite;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(-80px) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.06; }
+      90%  { opacity: 0.06; }
+      to   { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .hero-kanji {
+      font-size: clamp(6rem, 20vw, 14rem);
+      color: var(--orange);
+      opacity: 0.07;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: serif;
+      line-height: 1;
+      pointer-events: none;
+      animation: pulse-kanji 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-kanji {
+      0%, 100% { opacity: 0.06; }
+      50%       { opacity: 0.12; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--orange-light);
+      margin-bottom: 1rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--orange-light), var(--orange), var(--red));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeUp 0.8s ease 0.1s both;
+      text-shadow: none;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      color: #aaa;
+      margin-top: 1rem;
+      font-style: italic;
+      animation: fadeUp 0.8s ease 0.2s both;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.6rem 1.8rem;
+      border: 1px solid var(--orange);
+      border-radius: 2px;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--orange);
+      animation: fadeUp 0.8s ease 0.3s both;
+      cursor: default;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: #555;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,13,13,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #2a2a2a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #888;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+      border-radius: 2px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--orange);
+      background: rgba(255,107,0,0.08);
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 5rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange), transparent);
+      margin-bottom: 2rem;
+    }
+
+    /* ── SINOPSE ── */
+    .sinopse-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 700px) {
+      .sinopse-grid { grid-template-columns: 1fr; }
+    }
+
+    .sinopse-text p {
+      line-height: 1.8;
+      color: #bbb;
+      margin-bottom: 1rem;
+    }
+
+    .sinopse-text strong { color: var(--orange-light); }
+
+    .info-card {
+      background: var(--dark2);
+      border: 1px solid #2a2a2a;
+      border-left: 3px solid var(--orange);
+      border-radius: 4px;
+      padding: 1.5rem;
+    }
+
+    .info-card h3 {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1rem;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #2a2a2a;
+      font-size: 0.9rem;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+    .info-row span:first-child { color: #666; }
+    .info-row span:last-child  { color: var(--white); font-weight: 600; }
+
+    /* ── PERSONAGENS ── */
+    #personagens { background: var(--dark2); max-width: 100%; padding: 5rem 1.5rem; }
+    #personagens > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+    #personagens .section-title, #personagens .section-label, #personagens .divider { max-width: 1100px; margin-left: auto; margin-right: auto; }
+
+    .chars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .char-card {
+      background: var(--dark3);
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .char-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(255,107,0,0.06));
+      pointer-events: none;
+    }
+
+    .char-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--orange);
+      box-shadow: 0 12px 40px rgba(255,107,0,0.15);
+    }
+
+    .char-emoji {
+      font-size: 3.5rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .char-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1rem;
+      color: var(--orange-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .char-village {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: #555;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .char-desc {
+      font-size: 0.85rem;
+      color: #999;
+      line-height: 1.6;
+    }
+
+    .char-tag {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.2rem 0.7rem;
+      background: rgba(255,107,0,0.1);
+      border: 1px solid rgba(255,107,0,0.2);
+      border-radius: 20px;
+      font-size: 0.7rem;
+      color: var(--orange);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── ARCOS ── */
+    .arcos-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .arco-item {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      background: var(--dark2);
+      border: 1px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+      transition: border-color 0.2s;
+    }
+
+    .arco-item:hover { border-color: #444; }
+
+    .arco-num {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 2rem;
+      color: var(--orange);
+      opacity: 0.5;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .arco-info h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .arco-info p {
+      font-size: 0.85rem;
+      color: #888;
+      line-height: 1.6;
+    }
+
+    .arco-eps {
+      font-size: 0.75rem;
+      color: var(--orange);
+      margin-top: 0.4rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── QUOTE ── */
+    .quote-section {
+      max-width: 100%;
+      background: linear-gradient(135deg, #1a0a00, #0d0d0d);
+      border-top: 1px solid #2a2a2a;
+      border-bottom: 1px solid #2a2a2a;
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+
+    .quote-text {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.3rem, 4vw, 2.2rem);
+      max-width: 800px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.5;
+      color: var(--white);
+    }
+
+    .quote-text em {
+      color: var(--orange-light);
+      font-style: normal;
+    }
+
+    .quote-author {
+      font-size: 0.85rem;
+      letter-spacing: 0.3em;
+      color: #555;
+      text-transform: uppercase;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #090909;
+      border-top: 1px solid #1a1a1a;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: #444;
+      font-size: 0.8rem;
+      line-height: 1.8;
+    }
+
+    footer span { color: var(--orange); }
+
+    #egg-modal-2 {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,10,0.95);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    #egg-modal-2.show { display: flex; }
+
+    .egg-box-2 {
+      border-color: #1a3a6b !important;
+      box-shadow: 0 0 60px rgba(30,80,200,0.3) !important;
+    }
+
+    /* ── EASTER EGG MODAL ── */
+    #egg-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    #egg-modal.show { display: flex; }
+
+    .egg-box {
+      background: var(--dark2);
+      border: 2px solid var(--orange);
+      border-radius: 8px;
+      padding: 3rem 2.5rem;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.5); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .egg-box .star { font-size: 3rem; margin-bottom: 1rem; }
+
+    .egg-box h2 {
+      font-family: 'Cinzel Decorative', serif;
+      color: var(--orange);
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .egg-box p {
+      color: #ccc;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .egg-box code {
+      display: block;
+      background: #0d0d0d;
+      border: 1px solid #333;
+      border-radius: 4px;
+      padding: 0.8rem 1rem;
+      font-family: monospace;
+      font-size: 1rem;
+      color: var(--orange-light);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-close {
+      background: var(--orange);
+      color: var(--dark);
+      border: none;
+      padding: 0.7rem 2rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-close:hover { background: var(--orange-light); }
+  </style>
+</head>
+<body>
+
+<!-- ░░ SEGUNDO EASTER EGG MODAL ░░ -->
+<div id="egg-modal-2">
+  <div class="egg-box egg-box-2">
+    <div class="star">⚡</div>
+    <h2 style="color:#a0c4ff;">Nível Lendário!</h2>
+    <p>
+      Você foi além! Encontrou o segredo escondido nos atributos do DOM.<br/>
+      Mostre esta tela para o(a) professor(a) com a senha especial:
+    </p>
+    <code style="color:#a0c4ff; border-color:#1a3a6b; background:#050d1a;">CHIDORI-SASUKE-7</code>
+    <p style="font-size:0.8rem; color:#555; margin-bottom:1.2rem;">
+      (Encontrada inspecionando o elemento <em style="color:#666;">#segundo-egg</em> com o DevTools)
+    </p>
+    <button class="btn-close" style="background:#1a3a6b; color:#a0c4ff;" onclick="document.getElementById('egg-modal-2').classList.remove('show')">
+      Fechar — Chidori! ⚡
+    </button>
+  </div>
+</div>
+
+<!-- ░░ EASTER EGG MODAL ░░ -->
+<!-- 
+  ██╗  ██╗███████╗██╗   ██╗
+  ██║  ██║██╔════╝╚██╗ ██╔╝
+  ███████║█████╗   ╚████╔╝ 
+  ██╔══██║██╔══╝    ╚██╔╝  
+  ██║  ██║███████╗   ██║   
+  ╚═╝  ╚═╝╚══════╝   ╚═╝  
+
+  🎉 PARABÉNS, JOVEM NINJA!
+  
+  Você encontrou o Easter Egg secreto desta página!
+  Para provar que chegou até aqui, diga para o(a) professor(a):
+
+  ➤  SENHA SECRETA: DATTEBAYO-2025
+  
+  "Nunca vou desistir, esse é o meu caminho ninja!"
+                                      — Naruto Uzumaki
+-->
+<div id="egg-modal">
+  <div class="egg-box">
+    <div class="star">🍥</div>
+    <h2>Easter Egg Encontrado!</h2>
+    <p>
+      Parabéns, jovem ninja! Você dominou o Jutsu do F12!<br/>
+      Mostre esta tela para o(a) professor(a) com a senha secreta:
+    </p>
+    <code>DATTEBAYO-2025</code>
+    <p style="font-size:0.8rem; color:#555;">
+      (Esta janela aparece quando a senha correta é digitada no console)
+    </p>
+    <button class="btn-close" onclick="document.getElementById('egg-modal').classList.remove('show')">
+      Fechar — Dattebayo! 🍥
+    </button>
+  </div>
+</div>
+
+<!-- ░░ HERO ░░ -->
+<div class="hero">
+  <div class="hero-kanji">忍</div>
+  <!-- kunais animadas -->
+  <div class="kunai-bg" style="left:10%;animation-duration:8s;animation-delay:0s;">🗡️</div>
+  <div class="kunai-bg" style="left:30%;animation-duration:12s;animation-delay:3s;">🗡️</div>
+  <div class="kunai-bg" style="left:60%;animation-duration:10s;animation-delay:1s;">🗡️</div>
+  <div class="kunai-bg" style="left:80%;animation-duration:9s;animation-delay:5s;">🗡️</div>
+  <div class="kunai-bg" style="left:50%;animation-duration:14s;animation-delay:2s;">🗡️</div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Mangá &amp; Anime • 1999–2017</p>
+    <h1 class="hero-title">NARUTO</h1>
+    <p class="hero-subtitle">"Nunca vou desistir — esse é o meu caminho ninja!"</p>
+    <div class="hero-badge">O Caminho do Ninja</div>
+  </div>
+  <div class="scroll-hint">
+    <span>▼</span>
+    <span>ROLAR</span>
+  </div>
+</div>
+
+<!-- ░░ NAV ░░ -->
+<nav>
+  <a href="#sinopse">Sinopse</a>
+  <a href="#personagens">Personagens</a>
+  <a href="#arcos">Arcos</a>
+  <a href="#quote">Frase</a>
+</nav>
+
+<!-- ░░ SINOPSE ░░ -->
+<section id="sinopse">
+  <p class="section-label">Sobre a obra</p>
+  <h2 class="section-title">A História</h2>
+  <div class="divider"></div>
+  <div class="sinopse-grid">
+    <div class="sinopse-text">
+      <p>
+        <strong>Naruto</strong> é um mangá criado por <strong>Masashi Kishimoto</strong>, publicado na revista semanal Shōnen Jump desde 1999. A série acompanha a jornada de <strong>Naruto Uzumaki</strong>, um jovem ninja da Vila Oculta da Folha que carrega dentro de si o <strong>Raposa de Nove Caudas</strong> — um espírito poderoso que o marcou como um pária desde o nascimento.
+      </p>
+      <p>
+        Desprezado pelos moradores da vila, Naruto sonha em se tornar <strong>Hokage</strong>, o ninja mais forte e respeitado da aldeia, para finalmente conquistar o reconhecimento de todos. Sua jornada é marcada por batalhas épicas, amizades profundas e uma busca constante por compreensão e paz.
+      </p>
+      <p>
+        A obra explora temas como <strong>perseverança, amizade, redenção</strong> e o ciclo interminável de ódio e violência — tornando-se um dos mangás mais vendidos de todos os tempos, com mais de <strong>250 milhões de cópias</strong> distribuídas pelo mundo.
+      </p>
+    </div>
+    <div>
+      <div class="info-card">
+        <h3>Ficha Técnica</h3>
+        <div class="info-row"><span>Autor</span><span>Masashi Kishimoto</span></div>
+        <div class="info-row"><span>Publicação</span><span>1999 – 2014</span></div>
+        <div class="info-row"><span>Volumes</span><span>72 volumes</span></div>
+        <div class="info-row"><span>Anime (original)</span><span>220 episódios</span></div>
+        <div class="info-row"><span>Anime (Shippuden)</span><span>500 episódios</span></div>
+        <div class="info-row"><span>Gênero</span><span>Ação / Aventura / Shōnen</span></div>
+        <div class="info-row"><span>Estúdio</span><span>Studio Pierrot</span></div>
+        <div class="info-row"><span>Continuação</span><span>Boruto</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ PERSONAGENS ░░ -->
+<div id="personagens">
+  <section style="padding-top:0; padding-bottom:0;">
+    <p class="section-label">Time 7 &amp; Rivals</p>
+    <h2 class="section-title">Personagens Principais</h2>
+    <div class="divider"></div>
+  </section>
+  <div style="max-width:1100px; margin:0 auto; padding: 0 1.5rem 5rem;">
+    <div class="chars-grid">
+
+      <div class="char-card">
+        <span class="char-emoji">🍥</span>
+        <div class="char-name">Naruto Uzumaki</div>
+        <div class="char-village">Vila da Folha</div>
+        <p class="char-desc">Hospedeiro da Raposa de Nove Caudas. Sonha ser Hokage e nunca desiste de ninguém.</p>
+        <span class="char-tag">Jutsu do Clone das Sombras</span>
+      </div>
+
+      <div class="char-card">
+        <span class="char-emoji">⚡</span>
+        <div class="char-name">Sasuke Uchiha</div>
+        <div class="char-village">Vila da Folha</div>
+        <p class="char-desc">Último sobrevivente do Clã Uchiha. Porta o Sharingan e busca vingança pelo massacre de sua família.</p>
+        <span class="char-tag">Sharingan</span>
+      </div>
+
+      <div class="char-card">
+        <span class="char-emoji">🌸</span>
+        <div class="char-name">Sakura Haruno</div>
+        <div class="char-village">Vila da Folha</div>
+        <p class="char-desc">Ninja médica de inteligência extraordinária. Torna-se uma das mais poderosas kunoichi do mundo.</p>
+        <span class="char-tag">Força Sobrehumana</span>
+      </div>
+
+      <div class="char-card">
+        <span class="char-emoji">🐸</span>
+        <div class="char-name">Kakashi Hatake</div>
+        <div class="char-village">Vila da Folha</div>
+        <p class="char-desc">Líder do Time 7. Copia jutsus com o Sharingan e é mestre no Chidori.</p>
+        <span class="char-tag">Sharingan Copiado</span>
+      </div>
+
+      <div class="char-card">
+        <span class="char-emoji">🐸</span>
+        <div class="char-name">Jiraiya</div>
+        <div class="char-village">Vila da Folha</div>
+        <p class="char-desc">Um dos Três Ninjas Lendários. Mestre de Naruto e autor de romances picantes.</p>
+        <span class="char-tag">Modo Eremita</span>
+      </div>
+
+      <div class="char-card">
+        <span class="char-emoji">👁️</span>
+        <div class="char-name">Itachi Uchiha</div>
+        <div class="char-village">Akatsuki</div>
+        <p class="char-desc">Gênio do Clã Uchiha, portador do Mangekyō Sharingan. Guardou um segredo pesado por toda a vida.</p>
+        <span class="char-tag">Mangekyō Sharingan</span>
+      </div>
+
+      <div class="char-card">
+        <span class="char-emoji">🌀</span>
+        <div class="char-name">Gaara</div>
+        <div class="char-village">Vila da Areia</div>
+        <p class="char-desc">Hospedeiro de Shukaku. Rival e depois aliado de Naruto, torna-se Kazekage.</p>
+        <span class="char-tag">Areia Controlada</span>
+      </div>
+
+      <div class="char-card">
+        <span class="char-emoji">💜</span>
+        <div class="char-name">Pain (Nagato)</div>
+        <div class="char-village">Akatsuki</div>
+        <p class="char-desc">Líder da Akatsuki. Portador do Rinnegan, busca impor a paz ao mundo através da dor.</p>
+        <span class="char-tag">Rinnegan</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ░░ ARCOS ░░ -->
+<section id="arcos">
+  <p class="section-label">Saga Original</p>
+  <h2 class="section-title">Principais Arcos</h2>
+  <div class="divider"></div>
+  <div class="arcos-list">
+
+    <div class="arco-item">
+      <div class="arco-num">01</div>
+      <div class="arco-info">
+        <h3>Arco da Introdução — Academia Ninja</h3>
+        <p>Naruto forma-se na academia e integra o Time 7 com Sasuke, Sakura e Kakashi. Os jovens ninjas realizam suas primeiras missões.</p>
+        <p class="arco-eps">Ep. 1–19</p>
+      </div>
+    </div>
+
+    <div class="arco-item">
+      <div class="arco-num">02</div>
+      <div class="arco-info">
+        <h3>Arco do País das Ondas</h3>
+        <p>Primeira missão perigosa do Time 7. Naruto enfrenta ninjas mercenários e aprende o valor da determinação e da amizade.</p>
+        <p class="arco-eps">Ep. 6–19</p>
+      </div>
+    </div>
+
+    <div class="arco-item">
+      <div class="arco-num">03</div>
+      <div class="arco-info">
+        <h3>Exame Chūnin</h3>
+        <p>Ninjas de várias aldeias disputam a promoção ao rank Chūnin. Gaara é apresentado, e a rivalidade entre Naruto e Sasuke se intensifica.</p>
+        <p class="arco-eps">Ep. 20–67</p>
+      </div>
+    </div>
+
+    <div class="arco-item">
+      <div class="arco-num">04</div>
+      <div class="arco-info">
+        <h3>Invasão de Orochimaru / Morte do Hokage</h3>
+        <p>Orochimaru ataca a Vila da Folha durante o exame. O Terceiro Hokage sacrifica sua vida para proteger a aldeia.</p>
+        <p class="arco-eps">Ep. 68–80</p>
+      </div>
+    </div>
+
+    <div class="arco-item">
+      <div class="arco-num">05</div>
+      <div class="arco-info">
+        <h3>Busca por Tsunade</h3>
+        <p>Naruto parte com Jiraiya para encontrar Tsunade, a nova Hokage. Aprende o Rasengan e se depara pela primeira vez com a Akatsuki.</p>
+        <p class="arco-eps">Ep. 81–100</p>
+      </div>
+    </div>
+
+    <div class="arco-item">
+      <div class="arco-num">06</div>
+      <div class="arco-info">
+        <h3>Sasuke se Vai — Final da Parte I</h3>
+        <p>Sasuke abandona a Vila para buscar poder com Orochimaru. Naruto e seus aliados tentam impedir sua saída no confronto do Vale do Fim.</p>
+        <p class="arco-eps">Ep. 107–135</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ░░ QUOTE ░░ -->
+<div class="quote-section" id="quote">
+  <blockquote class="quote-text">
+    "Eu nunca vou voltar atrás em minhas palavras — esse é o meu <em>caminho ninja!</em>"
+  </blockquote>
+  <p class="quote-author">— Naruto Uzumaki</p>
+  <!-- 
+    👁️ SEGUNDO EASTER EGG — NÍVEL AVANÇADO
+    Não está aqui. Inspecione os elementos da página com o F12.
+    Procure um elemento com um atributo suspeito chamado data-jutsu...
+  -->
+  <span
+    id="segundo-egg"
+    data-jutsu="CHIDORI-SASUKE-7"
+    style="display:none;"
+    aria-hidden="true"
+  ></span>
+</div>
+
+<!-- ░░ FOOTER ░░ -->
+<footer>
+  <p>🍥 <span>NARUTO</span> — O Caminho do Ninja</p>
+  <p>Criado por Masashi Kishimoto • Publicado pela Shueisha</p>
+  <p style="margin-top:1rem;">Este site foi criado para fins educacionais.</p>
+  <p style="color:#222; margin-top: 0.5rem; font-size: 0.7rem;">Dica: explore o código-fonte desta página... 👀</p>
+</footer>
+
+<script>
+  // ── Easter Egg: digitar a senha no console ──
+  // Os alunos precisam abrir o F12 → Console e digitar: naruto("DATTEBAYO-2025")
+
+  window.naruto = function(senha) {
+    if (senha === "DATTEBAYO-2025") {
+      document.getElementById("egg-modal").classList.add("show");
+      console.log("%c🎉 Você desbloqueou o Easter Egg! Mostre esta tela para o professor!", "color: #FF6B00; font-size: 18px; font-weight: bold;");
+      console.log("%c🔍 Psst... existe um segundo segredo ainda mais escondido. Inspecione os ELEMENTOS da página.", "color: #888; font-size: 12px;");
+      return "✅ Senha correta! Easter Egg desbloqueado! (Dica: existe um segundo...)";
+    } else {
+      console.log("%c❌ Senha errada! Continue procurando, jovem ninja!", "color: #CC0000; font-size: 14px;");
+      return "❌ Senha errada. Tente novamente.";
+    }
+  };
+
+  window.sasuke = function(senha) {
+    if (senha === "CHIDORI-SASUKE-7") {
+      document.getElementById("egg-modal-2").classList.add("show");
+      console.log("%c⚡ NÍVEL LENDÁRIO! Você dominou o Chidori!", "color: #a0c4ff; font-size: 20px; font-weight: bold;");
+      return "⚡ Segundo Easter Egg desbloqueado! Você é um ninja de elite!";
+    } else {
+      console.log("%c❌ Não é bem isso... continue inspecionando!", "color: #CC0000; font-size: 14px;");
+      return "❌ Senha errada.";
+    }
+  };
+
+  // ── Mensagem de boas-vindas no console ──
+  console.log("%c🍥 BEM-VINDO AO CÓDIGO SECRETO!", "color: #FF6B00; font-size: 22px; font-weight: bold; text-shadow: 0 0 10px orange;");
+  console.log("%cParece que você descobriu o Console do Navegador... interessante!", "color: #FF9A3C; font-size: 14px;");
+  console.log("%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━", "color: #333;");
+  console.log("%cEsta página tem um segredo. Para desbloquear o Easter Egg:", "color: #ccc; font-size: 13px;");
+  console.log("%c1. Leia o código HTML desta página (aba Elements ou Ctrl+U)", "color: #aaa; font-size: 12px;");
+  console.log("%c2. Encontre a senha secreta escondida nos comentários", "color: #aaa; font-size: 12px;");
+  console.log('%c3. Digite aqui no console:  naruto("A_SENHA_QUE_VOCÊ_ACHOU")', "color: #FF6B00; font-size: 13px; font-family: monospace;");
+  console.log("%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━", "color: #333;");
+  console.log("%cBoa sorte, jovem ninja! 🥷", "color: #FF9A3C; font-size: 14px;");
+</script>
+
+</body>
+</html>
